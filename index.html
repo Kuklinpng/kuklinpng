@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kuklin.psd — Уличный фотограф · Минусинск</title>
+<title>kuklinpng — Уличный фотограф · Минусинск</title>
 <meta name="description" content="Профессиональный уличный фотограф в Минусинске. Живые, атмосферные кадры — как из кино. Sony + доп. оборудование. Отвечаю быстро." />
-<meta property="og:title" content="Kuklin.psd — Уличный фотограф · Минусинск" />
-<meta property="og:description" content="Живые кинематографичные кадры. Sony. Portfolio 2026." />
+<meta property="og:title" content="kuklinpng — Уличный фотограф · Минусинск" />
+<meta property="og:description" content="Живые кинематографичные кадры. Sony. Портфолио 2026." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23000%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22%23fff%22/></svg>" />
 
@@ -26,7 +26,6 @@
   --card:#f6f6f6;
   --hover:#000000;
   --hover-fg:#ffffff;
-  --accent:#000000;
 }
 [data-theme="dark"]{
   --bg:#0a0a0a;
@@ -37,7 +36,6 @@
   --card:#141414;
   --hover:#f5f5f5;
   --hover-fg:#0a0a0a;
-  --accent:#f5f5f5;
 }
 
 /* ========== БАЗА ========== */
@@ -77,8 +75,9 @@ a{color:inherit;text-decoration:none}
 }
 .logo{
   font-family:"JetBrains Mono",monospace;
-  font-weight:700;font-size:0.85rem;letter-spacing:0.08em;
+  font-weight:700;font-size:0.9rem;letter-spacing:0.05em;
   display:flex;align-items:center;gap:0.5rem;
+  text-transform:lowercase;
 }
 .logo::before{
   content:"";width:9px;height:9px;background:var(--fg);border-radius:50%;
@@ -282,7 +281,7 @@ section{padding:5rem 5vw;position:relative}
 .item:hover::after{opacity:1;transform:translate(0,0)}
 .item img{
   width:100%;height:100%;object-fit:cover;
-  transition:filter .4s, transform .6s;
+  transition:transform .6s;
 }
 .item:hover img{transform:scale(1.05)}
 
@@ -405,6 +404,8 @@ section{padding:5rem 5vw;position:relative}
   .footer{flex-direction:column;text-align:center}
   .marquee-track{font-size:0.72rem;gap:1.5rem}
   .marquee-track span{gap:1.5rem}
+  .contact .link{font-size:1.15rem}
+  .contact .link .mono{font-size:0.62rem}
 }
 </style>
 </head>
@@ -415,12 +416,12 @@ section{padding:5rem 5vw;position:relative}
 
 <!-- ХЕДЕР -->
 <header class="header">
-  <a href="#top" class="logo">KUKLIN.PSD</a>
+  <a href="#top" class="logo">kuklinpng</a>
   <nav class="nav">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+    <a href="#work">Работы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#services">Услуги</a>
+    <a href="#contact">Контакты</a>
     <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">●</button>
   </nav>
 </header>
@@ -430,15 +431,15 @@ section{padding:5rem 5vw;position:relative}
   <div class="hero-inner">
     <div class="label">
       <span class="status-dot"></span>
-      Portfolio 2026 — Minusinsk
+      Портфолио 2026 — Минусинск
     </div>
-    <h1>Street<br>Photographer<br>&amp; Visual.</h1>
+    <h1>Уличный<br>фотограф<br>в Минусинске</h1>
     <p class="sub">Живые, атмосферные кадры, в которых вы — главный герой своего мини фильма.</p>
     <div class="roles">
-      <span>Street</span>
-      <span>Cinematic</span>
+      <span>Улица</span>
+      <span>Кино</span>
       <span>Sony</span>
-      <span>Minusinsk</span>
+      <span>Минусинск</span>
     </div>
     <a href="#work" class="cta">Смотреть работы</a>
   </div>
@@ -447,38 +448,38 @@ section{padding:5rem 5vw;position:relative}
 <!-- MARQUEE -->
 <div class="marquee">
   <div class="marquee-track">
-    <span>Street Photo</span>
-    <span>Cinematic</span>
-    <span>Minusinsk</span>
-    <span>Sony</span>
-    <span>Portfolio 2026</span>
-    <span>Open for shoots</span>
-    <span>Street Photo</span>
-    <span>Cinematic</span>
-    <span>Minusinsk</span>
-    <span>Sony</span>
-    <span>Portfolio 2026</span>
-    <span>Open for shoots</span>
+    <span>Профессиональное оборудование</span>
+    <span>Высокий стаж работы</span>
+    <span>Незабываемые эмоции</span>
+    <span>Профессиональное оборудование</span>
+    <span>Высокий стаж работы</span>
+    <span>Незабываемые эмоции</span>
+    <span>Профессиональное оборудование</span>
+    <span>Высокий стаж работы</span>
+    <span>Незабываемые эмоции</span>
+    <span>Профессиональное оборудование</span>
+    <span>Высокий стаж работы</span>
+    <span>Незабываемые эмоции</span>
   </div>
 </div>
 
 <!-- STATS -->
 <div class="stats">
   <div class="stat reveal">
-    <div class="stat-value mono" data-count="24" data-suffix="h">0</div>
-    <div class="stat-label">Fast reply</div>
+    <div class="stat-value mono" data-count="24" data-suffix="ч">0</div>
+    <div class="stat-label">Быстрый ответ</div>
   </div>
   <div class="stat reveal">
     <div class="stat-value mono" data-count="100" data-suffix="%">0</div>
-    <div class="stat-label">Cinematic</div>
+    <div class="stat-label">Кино-картинка</div>
   </div>
   <div class="stat reveal">
     <div class="stat-value mono">∞</div>
-    <div class="stat-label">Ideas welcome</div>
+    <div class="stat-label">Любые идеи</div>
   </div>
   <div class="stat reveal">
     <div class="stat-value mono">Sony</div>
-    <div class="stat-label">Pro camera</div>
+    <div class="stat-label">Про камера</div>
   </div>
 </div>
 
@@ -486,8 +487,8 @@ section{padding:5rem 5vw;position:relative}
 <section id="work">
   <div class="section-head">
     <span class="num">01</span>
-    <h2>Selected Work</h2>
-    <span class="right">Photos / 06</span>
+    <h2>Избранные работы</h2>
+    <span class="right">Фото / 06</span>
   </div>
   <div class="grid" id="gallery">
     <a href="images/photo-1.jpg" class="item"><img src="images/photo-1.jpg" alt="Работа 1" loading="lazy"></a>
@@ -503,8 +504,8 @@ section{padding:5rem 5vw;position:relative}
 <section id="about">
   <div class="section-head">
     <span class="num">02</span>
-    <h2>About</h2>
-    <span class="right">Portfolio 2026</span>
+    <h2>Обо мне</h2>
+    <span class="right">Портфолио 2026</span>
   </div>
   <div class="about-text reveal">
     <p>Профессиональный уличный фотограф в <strong>Минусинске</strong>. Создаю живые, атмосферные кадры, в которых вы — <strong>главный герой своего мини фильма</strong>.</p>
@@ -513,11 +514,11 @@ section{padding:5rem 5vw;position:relative}
     <p>По всем вопросам — писать или звонить. <strong>Отвечаю быстро!</strong></p>
   </div>
   <div class="about-meta reveal">
-    <span class="tag">Minusinsk</span>
-    <span class="tag">Street</span>
-    <span class="tag">Cinematic</span>
+    <span class="tag">Минусинск</span>
+    <span class="tag">Улица</span>
+    <span class="tag">Кино</span>
     <span class="tag">Sony</span>
-    <span class="tag">Open for work</span>
+    <span class="tag">Открыт к съёмкам</span>
   </div>
 </section>
 
@@ -525,8 +526,8 @@ section{padding:5rem 5vw;position:relative}
 <section id="services">
   <div class="section-head">
     <span class="num">03</span>
-    <h2>What I Do</h2>
-    <span class="right">Services</span>
+    <h2>Услуги</h2>
+    <span class="right">Что входит</span>
   </div>
   <div class="services-grid">
     <div class="service reveal">
@@ -560,28 +561,27 @@ section{padding:5rem 5vw;position:relative}
 <section class="contact" id="contact">
   <div class="section-head">
     <span class="num">04</span>
-    <h2>Contact</h2>
-    <span class="right">Get in touch</span>
+    <h2>Контакты</h2>
+    <span class="right">Связаться</span>
   </div>
   <a href="https://t.me/kuklinpng" target="_blank" rel="noopener" class="link reveal">
-    <span class="mono">Telegram</span>
+    <span class="mono">Телеграм</span>
     <span>@kuklinpng <span class="arrow">↗</span></span>
   </a>
   <a href="https://t.me/kuklinpsd" target="_blank" rel="noopener" class="link reveal">
-    <span class="mono">Channel</span>
+    <span class="mono">Канал</span>
     <span>Kuklin.psd <span class="arrow">↗</span></span>
   </a>
-  <!-- Замени номер на свой настоящий -->
-  <a href="tel:+70000000000" class="link reveal">
-    <span class="mono">Phone</span>
-    <span>+7 (000) 000-00-00 <span class="arrow">↗</span></span>
+  <a href="tel:+79504169055" class="link reveal">
+    <span class="mono">Телефон</span>
+    <span>+7 950 416 9055 <span class="arrow">↗</span></span>
   </a>
 </section>
 
 <!-- ФУТЕР -->
 <footer class="footer">
-  <span>© <span id="year"></span> Kuklin.psd</span>
-  <span>Portfolio 2026 — Minusinsk</span>
+  <span>© <span id="year"></span> kuklinpng</span>
+  <span>Портфолио 2026 — Минусинск</span>
 </footer>
 
 <!-- СКРИПТЫ -->
@@ -620,7 +620,6 @@ document.querySelectorAll('#gallery .item').forEach((el, i) => {
 });
 
 // ===== Scroll Reveal + счётчики =====
-const counterOpts = { threshold: 0.4 };
 const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -631,7 +630,7 @@ const counterObserver = new IntersectionObserver((entries) => {
       counterObserver.unobserve(el);
     }
   });
-}, counterOpts);
+}, { threshold: 0.4 });
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
