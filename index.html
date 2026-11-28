@@ -325,10 +325,12 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 .stat-value{font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-0.03em;line-height:1;}
 .stat-label{font-family:"JetBrains Mono",monospace;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.16em;color:var(--muted);font-weight:700;}
 
-/* ========== НОВАЯ ГАЛЕРЕЯ (ОДНА КАРТОЧКА-АЛЬБОМ) ========== */
+/* ========== ГАЛЕРЕЯ (СЕТКА АЛЬБОМОВ) ========== */
 .album-container {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  /* Карточки будут сами выстраиваться в ряд и переноситься */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
   padding: 1rem 0;
 }
 
@@ -336,8 +338,8 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 700px; /* Размер большой карточки */
-  border-radius: 24px;
+  max-width: 320px; /* Маленький размер карточки */
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
@@ -353,7 +355,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 
 .album-image-wrapper {
   width: 100%;
-  aspect-ratio: 16/9; /* Пропорции обложки (можно изменить на 4/3 или 1/1) */
+  aspect-ratio: 3 / 4; /* ВЕРТИКАЛЬНЫЙ ФОРМАТ ОБЛОЖКИ */
   overflow: hidden;
   position: relative;
   border-bottom: 1px solid var(--glass-border);
@@ -367,33 +369,35 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 }
 
 .album-card:hover .album-cover {
-  transform: scale(1.05); /* Легкий зум обложки */
+  transform: scale(1.05);
 }
 
+/* Плашка с названием */
 .album-info {
-  padding: 1.5rem 2rem;
+  padding: 1.2rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--glass-border);
 }
 
 .album-info h3 {
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  font-weight: 900;
-  letter-spacing:-0.02em;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing:-0.01em;
 }
 
 .album-info .arrow {
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   color: var(--muted);
   transition: transform 0.3s, color 0.3s;
 }
 
 .album-card:hover .album-info .arrow {
-  transform: translate(5px, -5px);
+  transform: translate(4px, -4px);
   color: var(--fg);
 }
 
@@ -494,8 +498,14 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   .hero-card { transform: none !important; }
   .card-content { transform: none; }
 
-  .album-info { padding: 1.2rem; }
-  .album-info h3 { font-size: 1.1rem; }
+  .album-container {
+    /* На мобилках карточки будут в 2 колонки */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .album-info { padding: 1rem; }
+  .album-info h3 { font-size: 0.95rem; }
+  .album-info .arrow { font-size: 1rem; }
 }
 </style>
 </head>
@@ -586,7 +596,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   </div>
 </div>
 
-<!-- ПОДБОРКА РАБОТ (НОВЫЙ БЛОК) -->
+<!-- ПОДБОРКА РАБОТ -->
 <section id="work">
   <div class="section-head">
     <span class="num">01</span>
@@ -594,23 +604,25 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
     <span class="right">Альбомы</span>
   </div>
   
+  <!-- Сетка для альбомов -->
   <div class="album-container">
-    <!-- ЗДЕСЬ ССЫЛКА НА ТВОЙ АЛЬБОМ -->
+    
+    <!-- ПЕРВЫЙ АЛЬБОМ -->
     <a href="https://example.com/ваша-ссылка-на-альбом" target="_blank" rel="noopener" class="album-card reveal magnetic">
-      
       <div class="album-image-wrapper">
-        <!-- ЗДЕСЬ ФОТО ОБЛОЖКИ -->
+        <!-- Картинка обложки (не забудь закинуть её в папку images) -->
         <img src="images/casual-cover.jpg" alt="Кэжуал фотосессия" class="album-cover">
       </div>
-      
       <div class="album-info">
         <h3>Кэжуал фотосессия</h3>
         <span class="arrow">↗</span>
       </div>
-      
     </a>
+
+    <!-- ЧТОБЫ ДОБАВИТЬ ВТОРОЙ АЛЬБОМ, ПРОСТО СКОПИРУЙ КОД ВЫШЕ (ОТ <a> ДО </a>) 
+         И ВСТАВЬ СЮДА, ИЗМЕНИВ ССЫЛКУ, КАРТИНКУ И НАЗВАНИЕ -->
+
   </div>
-  
 </section>
 
 <!-- SERVICES -->
@@ -710,7 +722,7 @@ magneticElements.forEach(el => {
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    el.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`; // Для альбома сделал притяжение чуть меньше
+    el.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`; // Уменьшил силу магнита для карточек, чтобы не дёргались
     el.style.transition = 'transform 0.1s ease-out';
   });
   
@@ -787,8 +799,6 @@ function animateCount(el, target, suffix){
   }
   requestAnimationFrame(step);
 }
-
-// Убрал лайтбокс, так как теперь у нас одна ссылка на внешний альбом
 </script>
 </body>
 </html>
