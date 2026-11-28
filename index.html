@@ -49,16 +49,18 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none; cursor: none;}
 button{cursor: none;}
 
-/* ========== КАМЕРА-СИЛУЭТ (ИСПРАВЛЕНО) ========== */
+/* ========== КАМЕРА НА ФОНЕ (СТАТИЧНАЯ) ========== */
 #bg-camera {
-  position: fixed;
-  top: 0; left: 0;
-  width: 350px; 
+  position: absolute;
+  top: 50%;
+  left: 25%; /* Сдвинута влево, чтобы быть за именем */
+  transform: translate(-50%, -50%);
+  width: 700px; /* Большой размер */
+  max-width: 90vw;
   pointer-events: none;
-  z-index: 1; /* Позади контента, но над фоном */
-  opacity: 0.15; /* Сделал ее видимой, но не навязчивой */
-  /* Убрал черный фильтр, чтобы камера проглядывалась */
-  will-change: transform;
+  z-index: 1; /* Позади текста, но над фоном */
+  opacity: 0.1; /* Еле заметная */
+  filter: grayscale(1) blur(3px); /* Немного размыта для глубины */
 }
 
 /* ========== КАСТОМНЫЙ КУРСОР ========== */
@@ -147,9 +149,14 @@ button{cursor: none;}
   max-width: 1400px;
   margin: 0 auto;
   position: relative;
+  z-index: 2; /* Текст поверх камеры */
+}
+.hero-content {
+  flex: 1; 
+  min-width: 300px;
+  position: relative;
   z-index: 2;
 }
-.hero-content {flex: 1; min-width: 300px;}
 .hero .label{
   font-family:"JetBrains Mono",monospace;
   font-size:0.75rem;text-transform:uppercase;letter-spacing:0.2em;
@@ -221,6 +228,7 @@ button{cursor: none;}
   perspective: 1000px;
   animation: fadeUp .8s .3s ease both;
   position: relative;
+  z-index: 2;
 }
 .hero-card-wrapper::before {
   content: "";
@@ -294,6 +302,8 @@ button{cursor: none;}
 .marquee{
   overflow:hidden;border-top:2px solid var(--line);border-bottom:2px solid var(--line);
   background:var(--fg);color:var(--bg);padding:1rem 0;
+  position: relative;
+  z-index: 3;
 }
 .marquee-track{
   display:flex;gap:2.5rem;white-space:nowrap;width:max-content;
@@ -327,6 +337,8 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 .stats{
   display:grid;grid-template-columns:repeat(3,1fr);gap:0;
   border-bottom:2px solid var(--line);max-width:1400px;margin:0 auto;
+  position: relative;
+  z-index: 3;
 }
 .stat{
   padding:2.5rem 2rem;border-right:2px solid var(--line);
@@ -477,6 +489,8 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   display:flex;justify-content:center;align-items:center;
   font-family:"JetBrains Mono",monospace;font-size:0.75rem;font-weight:700;
   text-transform:uppercase;letter-spacing:0.15em;color:var(--muted);
+  position: relative;
+  z-index: 3;
 }
 
 /* ========== АДАПТИВ ========== */
@@ -504,7 +518,9 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   
   body, a, button {cursor: auto !important;}
   .custom-cursor {display: none !important;}
-  #bg-camera { display: none !important; }
+  
+  /* На мобилках прячем камеру, чтобы не мешала тексту */
+  #bg-camera { display: none !important; } 
   
   .hero-card-wrapper { perspective: none; }
   .hero-card { transform: none !important; }
@@ -521,9 +537,6 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 </style>
 </head>
 <body>
-
-<!-- ФОНОВАЯ КАМЕРА (СИЛУЭТ) -->
-<img src="images/camera.png" id="bg-camera" alt="Camera Background">
 
 <!-- КАСТОМНЫЙ КУРСОР -->
 <div class="custom-cursor" id="customCursor"></div>
@@ -542,6 +555,10 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 
 <!-- HERO -->
 <section class="hero" id="top">
+  
+  <!-- ФОНОВАЯ КАМЕРА (СТАТИЧНАЯ, ЗА ТЕКСТОМ) -->
+  <img src="images/camera.png" id="bg-camera" alt="Camera Background">
+
   <div class="hero-inner">
     
     <div class="hero-content">
@@ -724,33 +741,6 @@ interactables.forEach(el => {
   el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
 });
-
-// ===== ЛЕТАЮЩАЯ КАМЕРА (ФОН) =====
-const bgCamera = document.getElementById('bg-camera');
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
-let camX = mouseX;
-let camY = mouseY;
-
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-});
-
-function animateCamera() {
-  // Коэффициент 0.03 создает более плавный и медленный шлейф
-  camX += (mouseX - camX) * 0.03;
-  camY += (mouseY - camY) * 0.03;
-  
-  // Смещаем так, чтобы центр камеры был примерно у курсора (делим ширину/высоту на 2)
-  // Камера на фоне, поэтому курсор будет "внутри" неё, но она позади контента
-  bgCamera.style.transform = `translate(${camX - 175}px, ${camY - 125}px)`;
-  
-  requestAnimationFrame(animateCamera);
-}
-if (window.innerWidth > 760) {
-  animateCamera();
-}
 
 // ===== МАГНИТНЫЙ ЭФФЕКТ ДЛЯ КНОПОК =====
 const magneticElements = document.querySelectorAll('.magnetic');
