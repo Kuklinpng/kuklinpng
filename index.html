@@ -27,6 +27,8 @@
   --glass-border: rgba(255, 255, 255, 0.8);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
   --glass-blur: blur(16px);
+  
+  --glow-color: rgba(0, 0, 0, 0.15);
 }
 [data-theme="dark"]{
   --bg:#0a0a0a;
@@ -40,6 +42,8 @@
   --glass-bg: rgba(20, 20, 20, 0.55);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  
+  --glow-color: rgba(255, 255, 255, 0.15);
 }
 
 /* ========== БАЗА ========== */
@@ -53,7 +57,7 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background .3s, color .3s;
   overflow-x:hidden;
-  cursor: none; /* Скрываем стандартный курсор */
+  cursor: none;
   
   background-image: 
     radial-gradient(circle at 10% 20%, rgba(0,0,0,0.03) 0%, transparent 40%),
@@ -80,7 +84,6 @@ button{cursor: none;}
   z-index: 9999;
   transform: translate(-50%, -50%);
   transition: width 0.2s, height 0.2s, background 0.2s, border 0.2s;
-  /* Свечение */
   box-shadow: 0 0 20px 5px rgba(128, 128, 128, 0.6);
   border-radius: 2px;
 }
@@ -146,10 +149,10 @@ button{cursor: none;}
   -webkit-backdrop-filter: var(--glass-blur);
   cursor:pointer;border-radius:50%;
   font-size:14px;color:var(--fg);
-  transition:all .2s;
+  transition:background .2s, color .2s;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
-.theme-btn:hover{background:var(--hover);color:var(--hover-fg);transform:scale(1.05)}
+.theme-btn:hover{background:var(--hover);color:var(--hover-fg)}
 
 /* ========== HERO ========== */
 .hero{
@@ -207,7 +210,7 @@ button{cursor: none;}
 }
 .hero .roles span::before{content:"— ";opacity:0.5}
 
-/* Кнопка (Liquid Glass) - выровнена по центру */
+/* Кнопка (Liquid Glass + Магнит) */
 .hero .btn-wrapper {
   display: flex;
   justify-content: center;
@@ -225,12 +228,12 @@ button{cursor: none;}
   font-weight:700;font-size:0.78rem;
   text-transform:uppercase;letter-spacing:0.14em;
   box-shadow: var(--glass-shadow);
-  transition:all .3s ease;
   animation:fadeUp .8s .45s ease both;
+  will-change: transform;
 }
 .hero .cta:hover{
   background:var(--fg);color:var(--bg);
-  transform:translateY(-3px);box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
 }
 
 @keyframes fadeUp{
@@ -238,13 +241,12 @@ button{cursor: none;}
   to{opacity:1;transform:translateY(0)}
 }
 
-/* Слайдшоу (Liquid Glass) */
-.hero-slideshow {
+/* ========== ВИЗИТНАЯ КАРТОЧКА (Liquid Glass + Glow) ========== */
+.hero-card {
   flex: 1;
-  max-width: 450px;
-  aspect-ratio: 3/4;
+  max-width: 520px;
   position: relative;
-  padding: 10px;
+  padding: 2.5rem;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -252,18 +254,46 @@ button{cursor: none;}
   border-radius: 24px;
   box-shadow: var(--glass-shadow);
   animation: fadeUp .8s .3s ease both;
+  overflow: hidden; /* Чтобы свечение не вылезало за края */
+  transition: transform .3s ease;
+  will-change: transform;
 }
-.slide {
+
+/* Само свечение внутри карточки */
+.hero-card::before {
+  content: "";
   position: absolute;
-  inset: 10px;
-  width: calc(100% - 20px);
-  height: calc(100% - 20px);
-  object-fit: cover;
-  border-radius: 16px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 60%);
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+  transform: translate(-50%, -50%);
   opacity: 0;
-  transition: opacity 1s ease-in-out;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
 }
-.slide.active {opacity: 1;}
+.hero-card:hover::before {
+  opacity: 1; /* Свечение появляется при наведении */
+}
+
+/* Контент карточки поверх свечения */
+.card-content {
+  position: relative;
+  z-index: 1;
+}
+.card-content p {
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  color: var(--fg);
+}
+.card-content p:last-child {
+  margin-bottom: 0;
+}
+.card-content strong {
+  font-weight: 800;
+}
 
 /* ========== MARQUEE ========== */
 .marquee{
@@ -300,12 +330,8 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 
 /* ========== STATS ========== */
 .stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr); /* 3 колонки */
-  gap:0;
-  border-bottom:2px solid var(--line);
-  max-width:1400px;
-  margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-bottom:2px solid var(--line);max-width:1400px;margin:0 auto;
 }
 .stat{
   padding:2.5rem 2rem;border-right:2px solid var(--line);
@@ -333,34 +359,12 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 .item img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
 .item:hover img{transform:scale(1.05)}
 
-/* ========== ABOUT ========== */
-.about-text{max-width:820px;font-size:clamp(1rem,1.6vw,1.25rem);font-weight:500;line-height:1.7;}
-.about-text p{margin-bottom:1.1rem}
-.about-text strong{font-weight:900}
-.about-meta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.6rem;}
-
-/* Теги (Liquid Glass) */
-.tag{
-  font-family:"JetBrains Mono",monospace;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;
-  padding:0.45rem 0.95rem;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border:1px solid var(--glass-border);border-radius:100px;
-  font-weight:700;transition:all .2s;
-}
-.tag:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-
 /* ========== SERVICES ========== */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;}
 .service{
-  padding:2rem 1.5rem;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border:1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--glass-shadow);
+  padding:2rem 1.5rem;background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);-webkit-backdrop-filter: var(--glass-blur);
+  border:1px solid var(--glass-border);border-radius: 20px;box-shadow: var(--glass-shadow);
   display:flex;flex-direction:column;gap:0.8rem;min-height:200px;
   transition:all .3s ease;position:relative;overflow:hidden;
 }
@@ -381,14 +385,14 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 .service:hover p{color:var(--bg);opacity:0.8}
 .service .arrow{margin-top:auto;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:0.75rem;}
 
-/* ========== КОНТАКТЫ ========== */
+/* ========== КОНТАКТЫ (Магнит) ========== */
 .contact .link{
   display:flex;justify-content:space-between;align-items:center;padding:1.5rem 1rem;
   border-bottom:2px solid var(--line);font-weight:800;font-size:clamp(1.3rem,3.5vw,2.2rem);
-  letter-spacing:-0.02em;transition:all .25s ease;border-radius: 12px;
+  letter-spacing:-0.02em;border-radius: 12px;will-change: transform;
 }
 .contact .link:first-of-type{border-top:2px solid var(--line)}
-.contact .link:hover{padding-left:2rem;background:var(--glass-bg);backdrop-filter: var(--glass-blur);}
+.contact .link:hover{background:var(--glass-bg);backdrop-filter: var(--glass-blur);}
 .contact .link .mono{font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;}
 .contact .link .arrow{color:var(--muted);font-size:0.9em;transition:transform .25s,color .25s;}
 .contact .link:hover .arrow{transform:translate(4px,-4px);color:var(--fg)}
@@ -414,9 +418,9 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 /* ========== АДАПТИВ ========== */
 @media (max-width:900px){
   .hero-inner {flex-direction: column;align-items: flex-start;gap: 3rem;}
-  .hero-slideshow {max-width: 100%;width: 100%;aspect-ratio: 4/5;}
+  .hero-card {max-width: 100%;width: 100%;}
   .header {top: 0.5rem;padding: 0.8rem 1rem;}
-  .hero .btn-wrapper { justify-content: flex-start; } /* Возвращаем кнопку влево на мобилках */
+  .hero .btn-wrapper { justify-content: flex-start; }
 }
 
 @media (max-width:760px){
@@ -424,7 +428,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   .nav{gap:0.8rem}
   .grid{grid-template-columns:repeat(2,1fr);gap:0.6rem}
   
-  .stats{grid-template-columns:1fr;} /* Статы в колонку */
+  .stats{grid-template-columns:1fr;}
   .stat{border-right:none; border-bottom:2px solid var(--line);padding:1.8rem 1.2rem}
   .stat:last-child{border-bottom:none}
   
@@ -436,7 +440,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   .contact .link{font-size:1.15rem}
   .contact .link .mono{font-size:0.62rem}
   
-  /* Отключаем кастомный курсор на тач-устройствах */
+  /* Отключаем кастомный курсор и магнитные эффекты на тач-устройствах */
   body, a, button {cursor: auto !important;}
   .custom-cursor {display: none !important;}
 }
@@ -454,10 +458,9 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   <a href="#top" class="logo">kuklinpng</a>
   <nav class="nav">
     <a href="#work">Работы</a>
-    <a href="#about">Обо мне</a>
     <a href="#services">Услуги</a>
     <a href="#contact">Контакты</a>
-    <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">●</button>
+    <button class="theme-btn magnetic" id="themeBtn" aria-label="Сменить тему">●</button>
   </nav>
 </header>
 
@@ -478,16 +481,18 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
       </div>
       
       <div class="btn-wrapper">
-        <a href="#work" class="cta">Лучшие работы</a>
+        <a href="#work" class="cta magnetic">Подборка работ</a>
       </div>
     </div>
 
-    <div class="hero-slideshow">
-      <img src="images/hero-1.jpg" class="slide active" alt="Фото 1">
-      <img src="images/hero-2.jpg" class="slide" alt="Фото 2">
-      <img src="images/hero-3.jpg" class="slide" alt="Фото 3">
-      <img src="images/hero-4.jpg" class="slide" alt="Фото 4">
-      <img src="images/hero-5.jpg" class="slide" alt="Фото 5">
+    <!-- ВИЗИТНАЯ КАРТОЧКА -->
+    <div class="hero-card" id="businessCard">
+      <div class="card-content">
+        <p>Привет! Я <strong>Шевченко Фёдор</strong>, профессиональный уличный фотограф в Минусинске, в сети известный под псевдонимом <strong>"Куклин" (Kuklinpng)</strong>. Создаю живые, атмосферные кадры, в которых вы — главный герой своего мини фильма.</p>
+        <p>Могу помочь с подборкой одежды, макияжа или локации для съёмок. Готов реализовать любую задумку — даже самую странную или кинематографичную!</p>
+        <p>Снимаю на профессиональную камеру от <strong>Sony</strong> с дополнительным оборудованием. Картинка будет как из кино.</p>
+        <p>По всем вопросам — писать или звонить. <strong>Отвечаю быстро!</strong></p>
+      </div>
     </div>
 
   </div>
@@ -511,7 +516,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   </div>
 </div>
 
-<!-- STATS (3 плашки) -->
+<!-- STATS -->
 <div class="stats">
   <div class="stat reveal">
     <div class="stat-value mono" data-count="10" data-suffix="+">0</div>
@@ -531,7 +536,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 <section id="work">
   <div class="section-head">
     <span class="num">01</span>
-    <h2>Избранные работы</h2>
+    <h2>Подборка работ</h2>
     <span class="right">Фото / 06</span>
   </div>
   <div class="grid" id="gallery">
@@ -544,32 +549,10 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-head">
-    <span class="num">02</span>
-    <h2>Обо мне</h2>
-    <span class="right">Портфолио 2026</span>
-  </div>
-  <div class="about-text reveal">
-    <p>Профессиональный уличный фотограф в <strong>Минусинске</strong>. Создаю живые, атмосферные кадры, в которых вы — <strong>главный герой своего мини фильма</strong>.</p>
-    <p>Могу помочь с подборкой <strong>одежды, макияжа или локации</strong> для съёмок. Готов реализовать любую задумку — даже самую странную или кинематографичную!</p>
-    <p>Снимаю на профессиональную камеру от <strong>Sony</strong> с дополнительным оборудованием. Картинка будет как из кино.</p>
-    <p>По всем вопросам — писать или звонить. <strong>Отвечаю быстро!</strong></p>
-  </div>
-  <div class="about-meta reveal">
-    <span class="tag">Минусинск</span>
-    <span class="tag">Улица</span>
-    <span class="tag">Кино</span>
-    <span class="tag">Sony</span>
-    <span class="tag">Открыт к съёмкам</span>
-  </div>
-</section>
-
 <!-- SERVICES -->
 <section id="services">
   <div class="section-head">
-    <span class="num">03</span>
+    <span class="num">02</span>
     <h2>Услуги</h2>
     <span class="right">Что входит</span>
   </div>
@@ -604,19 +587,19 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 <!-- КОНТАКТЫ -->
 <section class="contact" id="contact">
   <div class="section-head">
-    <span class="num">04</span>
+    <span class="num">03</span>
     <h2>Контакты</h2>
     <span class="right">Связаться</span>
   </div>
-  <a href="https://t.me/kuklinpng" target="_blank" rel="noopener" class="link reveal">
+  <a href="https://t.me/kuklinpng" target="_blank" rel="noopener" class="link reveal magnetic">
     <span class="mono">Телеграм</span>
     <span>@kuklinpng <span class="arrow">↗</span></span>
   </a>
-  <a href="https://t.me/kuklinpsd" target="_blank" rel="noopener" class="link reveal">
+  <a href="https://t.me/kuklinpsd" target="_blank" rel="noopener" class="link reveal magnetic">
     <span class="mono">Канал</span>
     <span>Kuklin.psd <span class="arrow">↗</span></span>
   </a>
-  <a href="tel:+79504169055" class="link reveal">
+  <a href="tel:+79504169055" class="link reveal magnetic">
     <span class="mono">Телефон</span>
     <span>+7 950 416 9055 <span class="arrow">↗</span></span>
   </a>
@@ -653,17 +636,6 @@ window.addEventListener('scroll', () => {
   progressBar.style.width = pct + '%';
 }, { passive: true });
 
-// Слайдшоу
-const slides = document.querySelectorAll('.slide');
-let currentSlide = 0;
-if (slides.length > 0) {
-  setInterval(() => {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
-  }, 3500);
-}
-
 // Кастомный курсор
 const cursor = document.getElementById('customCursor');
 document.addEventListener('mousemove', e => {
@@ -675,6 +647,36 @@ const interactables = document.querySelectorAll('a, button, .item');
 interactables.forEach(el => {
   el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
   el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+});
+
+// ===== МАГНИТНЫЙ ЭФФЕКТ ДЛЯ КНОПОК =====
+const magneticElements = document.querySelectorAll('.magnetic');
+magneticElements.forEach(el => {
+  el.addEventListener('mousemove', (e) => {
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    
+    // Тянем элемент за курсором (0.3 - это сила притяжения, можно увеличить)
+    el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    el.style.transition = 'transform 0.1s ease-out'; // Плавное следование
+  });
+  
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = `translate(0px, 0px)`;
+    // Пружинистый возврат на место (cubic-bezier)
+    el.style.transition = 'transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+  });
+});
+
+// ===== СВЕЧЕНИЕ В ВИЗИТНОЙ КАРТОЧКЕ =====
+const card = document.getElementById('businessCard');
+card.addEventListener('mousemove', e => {
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  card.style.setProperty('--mouse-x', `${x}px`);
+  card.style.setProperty('--mouse-y', `${y}px`);
 });
 
 // Анимация появления и счетчики
