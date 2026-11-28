@@ -53,11 +53,11 @@ button{cursor: none;}
 #bg-camera {
   position: fixed;
   top: 0; left: 0;
-  width: 300px; /* Размер камеры */
+  width: 400px; /* Сделал чуть больше */
   pointer-events: none;
-  z-index: 1; /* Позади контента, но над фоном */
-  opacity: 0.04; /* Очень бледная */
-  filter: grayscale(1) brightness(0.2) contrast(1.5); /* Темный силуэт */
+  z-index: 1; 
+  opacity: 0.15; /* Увеличил прозрачность (было 0.04) */
+  filter: grayscale(1) brightness(0.5) contrast(1.2); /* Сделал светлее */
   will-change: transform;
 }
 
