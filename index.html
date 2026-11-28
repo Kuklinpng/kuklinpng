@@ -27,8 +27,6 @@
   --glass-border: rgba(255, 255, 255, 0.8);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
   --glass-blur: blur(16px);
-  
-  --glow-color: rgba(0, 0, 0, 0.15);
 }
 [data-theme="dark"]{
   --bg:#0a0a0a;
@@ -42,8 +40,6 @@
   --glass-bg: rgba(20, 20, 20, 0.55);
   --glass-border: rgba(255, 255, 255, 0.12);
   --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-  
-  --glow-color: rgba(255, 255, 255, 0.15);
 }
 
 /* ========== БАЗА ========== */
@@ -241,46 +237,79 @@ button{cursor: none;}
   to{opacity:1;transform:translateY(0)}
 }
 
-/* ========== ВИЗИТНАЯ КАРТОЧКА (Liquid Glass + Glow) ========== */
-.hero-card {
+/* ========== ВИЗИТНАЯ КАРТОЧКА (3D Tilt + Gloss + Border) ========== */
+.hero-card-wrapper {
   flex: 1;
   max-width: 520px;
+  perspective: 1000px; /* Создает 3D пространство */
+  animation: fadeUp .8s .3s ease both;
+}
+
+.hero-card {
   position: relative;
   padding: 2.5rem;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
   border-radius: 24px;
   box-shadow: var(--glass-shadow);
-  animation: fadeUp .8s .3s ease both;
-  overflow: hidden; /* Чтобы свечение не вылезало за края */
-  transition: transform .3s ease;
+  transform-style: preserve-3d; /* Сохраняет 3D для дочерних элементов */
   will-change: transform;
+  /* Убираем резкую рамку, чтобы сделать красивую светящуюся обводку */
+  border: 1px solid var(--glass-border); 
 }
 
-/* Само свечение внутри карточки */
+/* Светящаяся обводка (Glow Border) */
 .hero-card::before {
   content: "";
   position: absolute;
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, var(--glow-color) 0%, transparent 60%);
-  left: var(--mouse-x, 50%);
-  top: var(--mouse-y, 50%);
-  transform: translate(-50%, -50%);
+  inset: -2px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, var(--fg), transparent 40%, transparent 60%, var(--fg));
+  z-index: -1;
+  opacity: 0.2;
+  transition: opacity 0.4s ease;
+  /* Фильтр размытия для свечения */
+  filter: blur(8px); 
+}
+
+/* Обводка при наведении (усиливается) */
+.hero-card-wrapper:hover .hero-card::before {
+  opacity: 0.8;
+}
+
+/* Глянцевый блик (Glare) */
+.card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2; /* Блик поверх фона, но под текстом */
+  mix-blend-mode: overlay; /* Красивое смешивание */
 }
-.hero-card:hover::before {
-  opacity: 1; /* Свечение появляется при наведении */
+[data-theme="dark"] .card-glare {
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+.hero-card-wrapper:hover .card-glare {
+  opacity: 1;
 }
 
-/* Контент карточки поверх свечения */
+/* Контент карточки (приподнят в 3D) */
 .card-content {
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  transform: translateZ(30px); /* Эффект параллакса текста */
 }
 .card-content p {
   font-size: clamp(0.95rem, 1.2vw, 1.05rem);
@@ -418,7 +447,7 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
 /* ========== АДАПТИВ ========== */
 @media (max-width:900px){
   .hero-inner {flex-direction: column;align-items: flex-start;gap: 3rem;}
-  .hero-card {max-width: 100%;width: 100%;}
+  .hero-card-wrapper {max-width: 100%;width: 100%;}
   .header {top: 0.5rem;padding: 0.8rem 1rem;}
   .hero .btn-wrapper { justify-content: flex-start; }
 }
@@ -440,9 +469,14 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
   .contact .link{font-size:1.15rem}
   .contact .link .mono{font-size:0.62rem}
   
-  /* Отключаем кастомный курсор и магнитные эффекты на тач-устройствах */
+  /* Отключаем курсор и магнитные эффекты на мобилках */
   body, a, button {cursor: auto !important;}
   .custom-cursor {display: none !important;}
+  
+  /* Отключаем 3D эффект на телефонах, чтобы не было багов */
+  .hero-card-wrapper { perspective: none; }
+  .hero-card { transform: none !important; }
+  .card-content { transform: none; }
 }
 </style>
 </head>
@@ -485,13 +519,20 @@ section{padding:6rem 5vw;position:relative;max-width:1400px;margin:0 auto;}
       </div>
     </div>
 
-    <!-- ВИЗИТНАЯ КАРТОЧКА -->
-    <div class="hero-card" id="businessCard">
-      <div class="card-content">
-        <p>Привет! Я <strong>Шевченко Фёдор</strong>, профессиональный уличный фотограф в Минусинске, в сети известный под псевдонимом <strong>"Куклин" (Kuklinpng)</strong>. Создаю живые, атмосферные кадры, в которых вы — главный герой своего мини фильма.</p>
-        <p>Могу помочь с подборкой одежды, макияжа или локации для съёмок. Готов реализовать любую задумку — даже самую странную или кинематографичную!</p>
-        <p>Снимаю на профессиональную камеру от <strong>Sony</strong> с дополнительным оборудованием. Картинка будет как из кино.</p>
-        <p>По всем вопросам — писать или звонить. <strong>Отвечаю быстро!</strong></p>
+    <!-- ОБЕРТКА ДЛЯ 3D КАРТОЧКИ -->
+    <div class="hero-card-wrapper" id="cardWrapper">
+      <!-- САМА КАРТОЧКА -->
+      <div class="hero-card" id="businessCard">
+        <!-- Блик (Gloss) -->
+        <div class="card-glare"></div>
+        
+        <!-- Текст (в 3D) -->
+        <div class="card-content">
+          <p>Привет! Я <strong>Шевченко Фёдор</strong>, профессиональный уличный фотограф в Минусинске, в сети известный под псевдонимом <strong>"Куклин" (Kuklinpng)</strong>. Создаю живые, атмосферные кадры, в которых вы — главный герой своего мини фильма.</p>
+          <p>Могу помочь с подборкой одежды, макияжа или локации для съёмок. Готов реализовать любую задумку — даже самую странную или кинематографичную!</p>
+          <p>Снимаю на профессиональную камеру от <strong>Sony</strong> с дополнительным оборудованием. Картинка будет как из кино.</p>
+          <p>По всем вопросам — писать или звонить. <strong>Отвечаю быстро!</strong></p>
+        </div>
       </div>
     </div>
 
@@ -656,28 +697,57 @@ magneticElements.forEach(el => {
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    
-    // Тянем элемент за курсором (0.3 - это сила притяжения, можно увеличить)
     el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-    el.style.transition = 'transform 0.1s ease-out'; // Плавное следование
+    el.style.transition = 'transform 0.1s ease-out';
   });
   
   el.addEventListener('mouseleave', () => {
     el.style.transform = `translate(0px, 0px)`;
-    // Пружинистый возврат на место (cubic-bezier)
     el.style.transition = 'transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
   });
 });
 
-// ===== СВЕЧЕНИЕ В ВИЗИТНОЙ КАРТОЧКЕ =====
+// ===== 3D НАКЛОН И ГЛЯНЕЦ ВИЗИТКИ =====
+const wrapper = document.getElementById('cardWrapper');
 const card = document.getElementById('businessCard');
-card.addEventListener('mousemove', e => {
-  const rect = card.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  card.style.setProperty('--mouse-x', `${x}px`);
-  card.style.setProperty('--mouse-y', `${y}px`);
-});
+
+// Проверяем, не на мобильном ли устройстве (чтобы не грузить телефон)
+const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+if (!isMobile) {
+  wrapper.addEventListener('mousemove', (e) => {
+    const rect = wrapper.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    // Вычисляем угол наклона (максимум 12 градусов)
+    const rotateX = ((y - centerY) / centerY) * -12; 
+    const rotateY = ((x - centerX) / centerX) * 12;
+
+    // Применяем 3D трансформацию
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    
+    // Двигаем блик (Glare)
+    // Переводим координаты в проценты для CSS градиента
+    const glareX = (x / rect.width) * 100;
+    const glareY = (y / rect.height) * 100;
+    card.style.setProperty('--glare-x', `${glareX}%`);
+    card.style.setProperty('--glare-y', `${glareY}%`);
+  });
+
+  // Возврат в исходное положение при уходе мыши
+  wrapper.addEventListener('mouseleave', () => {
+    card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+    card.style.transition = 'transform 0.5s ease';
+  });
+
+  // Убираем задержку при повторном наведении
+  wrapper.addEventListener('mouseenter', () => {
+    card.style.transition = 'transform 0.1s ease-out';
+  });
+}
 
 // Анимация появления и счетчики
 document.querySelectorAll('#gallery .item').forEach((el, i) => {
