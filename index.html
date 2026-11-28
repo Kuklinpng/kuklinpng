@@ -49,15 +49,15 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none; cursor: none;}
 button{cursor: none;}
 
-/* ========== КАМЕРА-СИЛУЭТ ========== */
+/* ========== КАМЕРА-СИЛУЭТ (ИСПРАВЛЕНО) ========== */
 #bg-camera {
   position: fixed;
   top: 0; left: 0;
-  width: 400px; /* Сделал чуть больше */
+  width: 350px; 
   pointer-events: none;
-  z-index: 1; 
-  opacity: 0.15; /* Увеличил прозрачность (было 0.04) */
-  filter: grayscale(1) brightness(0.5) contrast(1.2); /* Сделал светлее */
+  z-index: 1; /* Позади контента, но над фоном */
+  opacity: 0.15; /* Сделал ее видимой, но не навязчивой */
+  /* Убрал черный фильтр, чтобы камера проглядывалась */
   will-change: transform;
 }
 
@@ -725,7 +725,7 @@ interactables.forEach(el => {
   el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
 });
 
-// ===== ЛЕТАЮЩАЯ КАМЕРА (С ЗАДЕРЖКОЙ) =====
+// ===== ЛЕТАЮЩАЯ КАМЕРА (ФОН) =====
 const bgCamera = document.getElementById('bg-camera');
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 2;
@@ -737,18 +737,17 @@ document.addEventListener('mousemove', (e) => {
   mouseY = e.clientY;
 });
 
-// Плавное движение (интерполяция) для камеры
 function animateCamera() {
-  // Коэффициент 0.05 создает приятную задержку (шлейф)
-  camX += (mouseX - camX) * 0.05;
-  camY += (mouseY - camY) * 0.05;
+  // Коэффициент 0.03 создает более плавный и медленный шлейф
+  camX += (mouseX - camX) * 0.03;
+  camY += (mouseY - camY) * 0.03;
   
-  // Смещение, чтобы камера была справа-снизу от курсора
-  bgCamera.style.transform = `translate(${camX + 20}px, ${camY + 20}px)`;
+  // Смещаем так, чтобы центр камеры был примерно у курсора (делим ширину/высоту на 2)
+  // Камера на фоне, поэтому курсор будет "внутри" неё, но она позади контента
+  bgCamera.style.transform = `translate(${camX - 175}px, ${camY - 125}px)`;
   
   requestAnimationFrame(animateCamera);
 }
-// Запускаем только если это не мобилка
 if (window.innerWidth > 760) {
   animateCamera();
 }
